@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Kanit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Prompt", "Kanit", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ====== ROOT THEME ====== */
+:root {
+  --primary: #FFD400;
+  --dark:    #111111;
+  --light:   #FFFFFF;
+  --gray:    #f5f5f5;
+  --radius:  14px;
+}
+
+/* ====== GLOBAL ====== */
+body {
+  font-family: 'Prompt', 'Kanit', sans-serif;
+  font-weight: 400;
+  background-color: var(--light);
+  color: var(--dark);
+  margin: 0;
+  padding: 0;
+}
+
+/* ====== HEADING WEIGHT ====== */
+h1 { font-weight: 700; }
+h2 { font-weight: 600; }
+h3 { font-weight: 600; }
+h4, h5, h6 { font-weight: 500; }
+
+/* Tailwind font-extrabold → cap at 700 */
+.font-extrabold { font-weight: 700 !important; }
+.font-bold      { font-weight: 600 !important; }
+
+/* ====== HEADER ====== */
+.header {
+  background: var(--primary);
+  color: var(--dark);
+  padding: 16px 24px;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ====== LOGO ====== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo span {
+  font-size: 26px;
+  font-weight: 800;
+}
+.logo::before {
+  content: "🙂";
+  font-size: 28px;
+}
+
+/* ====== CARD ====== */
+.card {
+  background: var(--light);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border: 2px solid var(--primary);
+}
+
+/* ====== BUTTON ====== */
+.btn {
+  background: var(--dark);
+  color: var(--light);
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.btn:hover {
+  background: var(--primary);
+  color: var(--dark);
+}
+
+/* ====== BUTTON PRIMARY ====== */
+.btn-primary {
+  background: var(--primary);
+  color: var(--dark);
+}
+.btn-primary:hover {
+  background: var(--dark);
+  color: var(--light);
+}
+
+/* ====== INPUT ====== */
+input, select {
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 2px solid var(--dark);
+  width: 100%;
+  margin-bottom: 10px;
+}
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* ====== QUIZ BOX ====== */
+.quiz-box {
+  background: var(--gray);
+  border-left: 6px solid var(--primary);
+  padding: 16px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+
+/* ====== ANSWER ====== */
+.answer {
+  background: var(--light);
+  border: 2px solid var(--dark);
+  padding: 10px;
+  border-radius: var(--radius);
+  margin-top: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.answer:hover {
+  background: var(--primary);
+}
+
+/* ====== CORRECT / WRONG ====== */
+.correct {
+  background: #c8f7c5;
+  border-color: green;
+}
+.wrong {
+  background: #ffc9c9;
+  border-color: red;
+}
+
+/* ====== FOOTER ====== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+/* ====== SMILEY DECOR ====== */
+.smiley-bg {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  font-size: 60px;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .header {
+    font-size: 18px;
+  }
+  .card {
+    margin: 10px;
+    padding: 16px;
+  }
+}
+
